@@ -1,49 +1,46 @@
 # Cidade em Dia
 
-Plataforma de zeladoria urbana para a cidade de São Paulo. Moradores registram problemas de infraestrutura (buracos, alagamentos, iluminação, lixo, acessibilidade, arborização), a vizinhança confirma e a gestão pública atualiza o andamento de cada ocorrência.
+**Plataforma de zeladoria urbana para a cidade de São Paulo.** Moradores registram problemas de infraestrutura (buracos, alagamentos, iluminação, lixo, acessibilidade, arborização), a vizinhança confirma e a gestão pública atualiza o andamento de cada ocorrência.
 
-Projeto da **Global Solution 2026/2 da FIAP**, tema **CitizenTech**, disciplina **Front-End Design Engineering**. Turma **1TDSPH**.
+🔗 **[Acessar a aplicação](https://global-solution-2-sem-psi.vercel.app/)** · 🎥 **[Vídeo de demonstração](https://youtu.be/UiduolQIzhA)** · ⚙️ **[API Java](https://cidade-em-dia-q2dd.onrender.com)**
 
-## Links
+> ⏳ A API está hospedada no plano gratuito do Render e "dorme" quando fica sem uso. No primeiro acesso, ela pode levar até 1 minuto para responder.
 
-| O quê | Endereço |
-| --- | --- |
-| Repositório no GitHub | https://github.com/Muale-0/Global_Solution_2Sem |
-| Aplicação publicada (Vercel) | https://global-solution-2-sem-psi.vercel.app/ |
-| API Java (Render) | https://cidade-em-dia-q2dd.onrender.com |
-| Vídeo de demonstração (YouTube) | https://youtu.be/UiduolQIzhA |
+![React](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_8-646CFF?style=flat&logo=vite&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat&logo=springboot&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
-## Objetivo
+## Funcionalidades
 
-Reunir em um só lugar os problemas urbanos apontados pelos moradores e as respostas da gestão pública, para que cada registro possa ser acompanhado do início ao fim.
-
-O que a aplicação faz:
-
-- lista as ocorrências, com filtro por status e categoria;
-- mostra o detalhe de cada ocorrência, com a linha do tempo das mudanças de status;
-- permite ao morador criar conta, entrar, registrar ocorrências e confirmar as de outros moradores;
-- permite a quem registrou uma ocorrência editá-la ou excluí-la;
-- avisa quando já existe uma ocorrência parecida no mesmo local e oferece confirmá-la em vez de duplicar;
-- oferece à gestão pública um painel com o total por status e a atualização do andamento.
-
-O projeto se conecta aos ODS 9 (Indústria, inovação e infraestrutura), 11 (Cidades e comunidades sustentáveis) e 16 (Paz, justiça e instituições eficazes).
+- Lista de ocorrências com filtro por status e categoria
+- Detalhe de cada ocorrência, com linha do tempo das mudanças de status
+- Cadastro e login de moradores
+- Registro, edição e exclusão de ocorrências (só por quem registrou)
+- Confirmação de ocorrências por outros moradores
+- Aviso de ocorrência parecida no mesmo local, com opção de confirmá-la em vez de duplicar
+- Painel da gestão pública com o total por status e atualização do andamento
+- Layout responsivo (celular, tablet e computador), modo escuro e navegação por teclado
 
 ## Tecnologias
 
 | Tecnologia | Uso no projeto |
 | --- | --- |
 | React 19 | Construção da interface em componentes |
-| Vite 8 | Servidor de desenvolvimento e geração do site final |
 | TypeScript | Tipagem de props, estados e dados da API |
+| Vite 8 | Servidor de desenvolvimento e build |
 | Tailwind CSS 4 | Estilização e responsividade |
 | React Router DOM 7 | Rotas da aplicação (SPA) |
 | React Hook Form 7 | Formulários e validações |
-| Fetch API | Chamadas HTTP à API Java (sem Axios ou outra biblioteca) |
+| Fetch API | Chamadas HTTP à API Java, sem bibliotecas extras |
 | Oxlint | Verificação do código |
+| Vercel | Publicação do front-end |
 
 ## Integração com a API
 
-O front-end consome a API REST em Java (Spring Boot) da disciplina Domain Driven Design Using Java. Todas as chamadas passam pela função `requisitar`, em `cidade_em_dia/src/services/api.ts`, que usa a Fetch API.
+O front-end consome uma API REST em Java (Spring Boot). Todas as chamadas passam pela função `requisitar`, em `cidade_em_dia/src/services/api.ts`, que centraliza o tratamento de erros HTTP, as mensagens de validação por campo e a detecção de ocorrências duplicadas.
 
 | Método | Rota da API | Onde é usada |
 | --- | --- | --- |
@@ -60,26 +57,35 @@ O front-end consome a API REST em Java (Spring Boot) da disciplina Domain Driven
 | POST | `/moradores` | Criar conta |
 | POST | `/moradores/login` | Entrar |
 
-A aplicação trata os três estados de cada busca (carregando, erro e lista vazia) e mostra as mensagens de erro devolvidas pela API, inclusive por campo nos erros de validação.
+A aplicação trata os três estados de cada busca (carregando, erro e lista vazia) e mostra as mensagens de erro devolvidas pela API.
 
-### Endereço da API
+## Como executar
 
-O endereço fica em uma variável de ambiente, para trocar entre a API local e a publicada sem mexer no código:
+Requisitos: [Node.js](https://nodejs.org/) 20 ou mais recente.
 
 ```bash
-cd cidade_em_dia
-cp .env.example .env.local
-# o modelo já aponta para a API publicada no Render;
-# para usar a API rodando no seu computador, troque por:
-# VITE_API_URL=http://localhost:8080
+git clone https://github.com/Muale-0/cidade-em-dia.git
+cd cidade-em-dia/cidade_em_dia
+npm install
+cp .env.example .env.local   # ajuste o endereço da API, se precisar
+npm run dev
 ```
 
-Na Vercel, a mesma variável `VITE_API_URL` é configurada no painel do projeto.
+Depois abra o endereço mostrado no terminal (por padrão, http://localhost:5173).
+
+O endereço da API fica na variável de ambiente `VITE_API_URL`. O modelo já aponta para a API publicada no Render; para usar a API local, troque por `http://localhost:8080`. Na Vercel, a mesma variável é configurada no painel do projeto.
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Confere os tipos e gera o site final em `dist/` |
+| `npm run preview` | Abre o site gerado pelo build |
+| `npm run lint` | Verifica o código com o Oxlint |
 
 ## Estrutura de pastas
 
 ```
-Global_Solution_2Sem/
+cidade-em-dia/
 ├── README.md
 ├── integrantes.txt
 └── cidade_em_dia/
@@ -98,33 +104,10 @@ Global_Solution_2Sem/
         ├── pages/              uma pasta por página
         ├── services/           chamadas à API (api.ts e um arquivo por entidade)
         ├── types/              tipos e interfaces TypeScript
-        ├── contexto/           sessão do morador e avisos
+        ├── contexto/           sessão do morador, tema e avisos
         ├── dados/              conteúdo fixo do site (FAQ, integrantes, status)
         └── utils/              formatação e validação
 ```
-
-## Como executar
-
-Requisitos: [Node.js](https://nodejs.org/) 20 ou mais recente (inclui o npm).
-
-```bash
-git clone https://github.com/Muale-0/Global_Solution_2Sem.git
-cd Global_Solution_2Sem/cidade_em_dia
-npm install
-cp .env.example .env.local   # ajuste o endereço da API
-npm run dev
-```
-
-Depois abra o endereço mostrado no terminal (por padrão, http://localhost:5173).
-
-Se recebeu o projeto em ZIP, descompacte, entre em `cidade_em_dia` e rode os mesmos comandos a partir de `npm install`.
-
-| Comando | O que faz |
-| --- | --- |
-| `npm run dev` | Inicia o servidor de desenvolvimento |
-| `npm run build` | Confere os tipos e gera o site final em `dist/` |
-| `npm run preview` | Abre o site gerado pelo build |
-| `npm run lint` | Verifica o código com o Oxlint |
 
 ## Páginas e rotas
 
@@ -137,19 +120,21 @@ Se recebeu o projeto em ZIP, descompacte, entre em `cidade_em_dia` e rode os mes
 | `/contato` | Contato |
 | `/ocorrencias` | Lista de ocorrências |
 | `/ocorrencias/nova` | Registrar ocorrência |
-| `/ocorrencias/:id` | Detalhe da ocorrência (rota com parâmetro) |
+| `/ocorrencias/:id` | Detalhe da ocorrência |
 | `/ocorrencias/:id/editar` | Editar ocorrência (só quem registrou) |
 | `/entrar` | Login do morador |
 | `/cadastro` | Cadastro de morador |
 | `/gestao` | Painel da gestão pública |
-| `/gestao/ocorrencias/:id` | Atualização de status (rota com parâmetro) |
+| `/gestao/ocorrencias/:id` | Atualização de status |
 | qualquer outra | Página não encontrada |
 
 O layout foi conferido em 390 × 844 (celular), 768 × 1024 (tablet) e 1440 × 900 (computador).
 
-## Integrantes
+## Contexto
 
-Turma: **1TDSPH**.
+Projeto da **Global Solution 2026/2 da FIAP**, tema **CitizenTech**, disciplina **Front-End Design Engineering**, turma **1TDSPH**. Conecta-se aos ODS 9 (Indústria, inovação e infraestrutura), 11 (Cidades e comunidades sustentáveis) e 16 (Paz, justiça e instituições eficazes).
+
+## Equipe
 
 | Integrante | RM | Redes |
 | --- | --- | --- |
