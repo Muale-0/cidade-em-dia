@@ -2,10 +2,11 @@
 
 **Plataforma de zeladoria urbana para a cidade de São Paulo.** Moradores registram problemas de infraestrutura (buracos, alagamentos, iluminação, lixo, acessibilidade, arborização), a vizinhança confirma e a gestão pública atualiza o andamento de cada ocorrência.
 
-🔗 **[Acessar a aplicação](https://global-solution-2-sem-psi.vercel.app/)** · 🎥 **[Vídeo de demonstração](https://youtu.be/UiduolQIzhA)** · ⚙️ **[API Java](https://cidade-em-dia-q2dd.onrender.com)**
+🔗 **[Acessar a aplicação](https://global-solution-2-sem-psi.vercel.app/)** · 🎥 **[Vídeo de demonstração](https://youtu.be/UiduolQIzhA)** · ⚙️ **[API Java](https://cidade-em-dia-q2dd.onrender.com)** ([repositório](https://github.com/EuThiaguera/cidade-em-dia-api))
 
 > ⏳ A API está hospedada no plano gratuito do Render e "dorme" quando fica sem uso. No primeiro acesso, ela pode levar até 1 minuto para responder.
 
+![CI](https://github.com/Muale-0/cidade-em-dia/actions/workflows/ci.yml/badge.svg)
 ![React](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
@@ -44,11 +45,13 @@
 | React Hook Form 7 | Formulários e validações |
 | Fetch API | Chamadas HTTP à API Java, sem bibliotecas extras |
 | Oxlint | Verificação do código |
+| Vitest | Testes automatizados |
+| GitHub Actions | Integração contínua (lint, testes e build) |
 | Vercel | Publicação do front-end |
 
 ## Integração com a API
 
-O front-end consome uma API REST em Java (Spring Boot). Todas as chamadas passam pela função `requisitar`, em `cidade_em_dia/src/services/api.ts`, que centraliza o tratamento de erros HTTP, as mensagens de validação por campo e a detecção de ocorrências duplicadas.
+O front-end consome uma API REST em Java (Spring Boot), desenvolvida por [Thiago Andrade](https://github.com/EuThiaguera) no repositório [cidade-em-dia-api](https://github.com/EuThiaguera/cidade-em-dia-api). Todas as chamadas passam pela função `requisitar`, em `cidade_em_dia/src/services/api.ts`, que centraliza o tratamento de erros HTTP, as mensagens de validação por campo e a detecção de ocorrências duplicadas.
 
 | Método | Rota da API | Onde é usada |
 | --- | --- | --- |
@@ -89,11 +92,20 @@ O endereço da API fica na variável de ambiente `VITE_API_URL`. O modelo já ap
 | `npm run build` | Confere os tipos e gera o site final em `dist/` |
 | `npm run preview` | Abre o site gerado pelo build |
 | `npm run lint` | Verifica o código com o Oxlint |
+| `npm test` | Roda os testes automatizados (Vitest) |
+
+## Testes e integração contínua
+
+Os testes automatizados usam o **Vitest** e cobrem as validações de formulário (CPF, e-mail, links), a formatação de datas, as regras de mudança de status e a camada de comunicação com a API (montagem das requisições, tratamento de erros HTTP, campos inválidos e ocorrências duplicadas).
+
+A cada push, o **GitHub Actions** roda o lint, os testes e o build.
 
 ## Estrutura de pastas
 
 ```
 cidade-em-dia/
+├── .github/workflows/ci.yml   lint, testes e build a cada push
+├── docs/                       capturas de tela
 ├── README.md
 ├── integrantes.txt
 └── cidade_em_dia/
