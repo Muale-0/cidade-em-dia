@@ -13,6 +13,14 @@
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat&logo=springboot&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
+## Telas
+
+| Página inicial | Lista de ocorrências |
+| --- | --- |
+| ![Página inicial](docs/home.png) | ![Lista de ocorrências](docs/ocorrencias.png) |
+| **Detalhe da ocorrência** | **Painel da gestão pública** |
+| ![Detalhe da ocorrência com linha do tempo](docs/detalhe.png) | ![Painel da gestão pública](docs/gestao.png) |
+
 ## Funcionalidades
 
 - Lista de ocorrências com filtro por status e categoria
