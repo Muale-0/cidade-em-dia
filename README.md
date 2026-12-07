@@ -2,7 +2,7 @@
 
 **Plataforma de zeladoria urbana para a cidade de São Paulo.** Moradores registram problemas de infraestrutura (buracos, alagamentos, iluminação, lixo, acessibilidade, arborização), a vizinhança confirma e a gestão pública atualiza o andamento de cada ocorrência.
 
-🔗 **[Acessar a aplicação](https://global-solution-2-sem-psi.vercel.app/)** · 🎥 **[Vídeo de demonstração](https://youtu.be/UiduolQIzhA)** · ⚙️ **[API Java](https://cidade-em-dia-q2dd.onrender.com)** ([repositório](https://github.com/EuThiaguera/cidade-em-dia-api))
+🔗 **[Acessar a aplicação](https://cidade-em-dia-sp.vercel.app/)** · 🎥 **[Vídeo de demonstração](https://youtu.be/UiduolQIzhA)** · ⚙️ **[API Java](https://cidade-em-dia-q2dd.onrender.com)** ([repositório](https://github.com/EuThiaguera/cidade-em-dia-api))
 
 > ⏳ A API está hospedada no plano gratuito do Render e "dorme" quando fica sem uso. No primeiro acesso, ela pode levar até 1 minuto para responder.
 
